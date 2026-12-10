@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>深淵ドリル プライバシーポリシー</title>
-<meta name="description" content="スマートフォン向けゲーム「深淵ドリル」のプライバシーポリシーです。">
+<meta name="description" content="スマートフォン向けゲーム「深淵ドリル」（Abyss Drill）のプライバシーポリシーです。 Privacy policy of the mobile game Abyss Drill.">
+<script>
+// Language: ?lang=ja|en, then the choice saved by the globe button (shared by every page on this site), then the browser's language.
+(function(){
+  var T = {ja: '深淵ドリル プライバシーポリシー', en: 'Abyss Drill Privacy Policy'}, KEY = 'nkmrkoubou-lang', l = null;
+  try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem(KEY); } catch (e) {}
+  if (l !== 'ja' && l !== 'en') l = /^ja\b/i.test(navigator.language || '') ? 'ja' : 'en';
+  document.documentElement.lang = l; document.title = T[l];
+  window.setLang = function(v){ try { localStorage.setItem(KEY, v); } catch (e) {} document.documentElement.lang = v; document.title = T[v]; };
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
@@ -13,13 +23,22 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="topbar">
+    <button class="lang-btn" type="button" aria-label="言語 / Language" onclick="setLang(document.documentElement.lang === 'ja' ? 'en' : 'ja')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg>
+      <span lang="ja">English</span><span lang="en">日本語</span>
+    </button>
+  </div>
   <header>
     <img src="icon.png" alt="">
     <div>
-      <div class="name">深淵ドリル</div>
-      <div class="sub">地面をタップして掘り進む放置ゲーム（iPhone・Android）</div>
+      <div class="name"><span lang="ja">深淵ドリル</span><span lang="en">Abyss Drill</span></div>
+      <div class="sub"><span lang="ja">地面をタップして掘り進む放置ゲーム（iPhone・Android）</span><span lang="en">An idle game where you tap the ground to dig (iPhone and Android)</span></div>
     </div>
   </header>
+
+  <!-- ==================== 日本語 ==================== -->
+  <div lang="ja">
   <nav>
     <a href="index.html">サポート</a>
     <a href="privacy.html">プライバシーポリシー</a>
@@ -75,6 +94,66 @@
   <h2>10. お問い合わせ</h2>
   <p>このポリシーに関するお問い合わせは、下記までご連絡ください。</p>
   <p>メール：<a href="mailto:nkmrkoubou@gmail.com">nkmrkoubou@gmail.com</a></p>
+  </div>
+
+  <!-- ==================== English ==================== -->
+  <div lang="en">
+  <nav>
+    <a href="index.html">Support</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="https://apps.apple.com/app/id6818886680" target="_blank" rel="noopener">App Store</a>
+  </nav>
+
+  <h1>Privacy Policy</h1>
+  <p class="meta">Established: October 4, 2026 / Revised: December 8, 2026</p>
+  <p>The developer of Abyss Drill (Japanese title: 深淵ドリル; "the developer") sets out below how user information is handled in the iPhone and Android app "Abyss Drill" ("the app"). This English version is a translation; if it differs from the Japanese version, the Japanese version prevails.</p>
+
+  <h2>1. Information the developer collects</h2>
+  <p>The developer does not collect personal information such as your name, email address or location through the app. The app has no account registration and sends no information to any server run by the developer.</p>
+  <p>Your game progress (depth, gear, treasures, awards, settings and so on) is stored on your device (see section 5 for the records sent to leaderboards and section 6 for backups).</p>
+  <p>The iPhone version also asks Apple's App Store for the app's latest version at startup, to check whether a new version is available. So that the time you play can't be shifted by changing the device clock, the app reads the current time from Apple's servers (iPhone version) or Google's servers (Android version). In both cases, no game records or information that identifies you are sent.</p>
+
+  <h2>2. Advertising</h2>
+  <p>The app uses Google AdMob, an ad service provided by Google LLC. Ads are shown only when you choose to watch one, for example to collect double or to use Boost.</p>
+  <p>Google AdMob may collect the following information to deliver ads, measure their effectiveness and prevent fraud:</p>
+  <ul>
+    <li>Advertising identifier: the IDFA on the iPhone version (only if you allow tracking), and the advertising ID on the Android version</li>
+    <li>Your IP address and the approximate region estimated from it</li>
+    <li>Device information such as the device type and OS version</li>
+    <li>History of ad views and taps</li>
+    <li>Information about how the app runs and about crashes</li>
+  </ul>
+  <p>This information is handled by Google, and the developer does not receive it in a form that identifies you. For details, see Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and its <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">page about advertising</a>.</p>
+
+  <h2>3. Tracking permission and advertising ID</h2>
+  <p>To show more relevant ads, the iPhone version of the app may ask for permission to track, for example the first time you start it. You can use every feature of the app without allowing it (in that case, the ads you see are not based on your interests).</p>
+  <p>You can change this anytime on your iPhone under Settings &gt; Privacy &amp; Security &gt; Tracking.</p>
+  <p>On the Android version, you can delete or reset your advertising ID under your device's Settings &gt; Privacy (or Google) &gt; Ads.</p>
+
+  <h2>4. Ad consent for users in Europe</h2>
+  <p>For users in the European Economic Area (EEA), the UK and Switzerland, the app shows a screen at startup, using Google's consent management, where you choose whether to consent to your information being used for ads. You can play the whole game without consenting.</p>
+  <p>You can review or change your choice anytime under "Ad privacy settings" in the "More" section of the app's Settings.</p>
+
+  <h2>5. Leaderboards</h2>
+  <p>The app uses the leaderboards of Game Center, provided by Apple Inc., on the iPhone version, and of Google Play Games, provided by Google LLC, on the Android version. Only when you choose to open a leaderboard in the game and are signed in to that service, the app sends your deepest record on each world to the leaderboard, together with your nickname on that service.</p>
+  <p>The records you send are shown to other players through that service. This information is handled by Apple or Google. For details, see Apple's <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Privacy Policy</a> and Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>. If you never open a leaderboard, no records are sent. You can change your sign-in and visibility settings under Settings &gt; Game Center on iPhone, and in the Google Play Games settings on Android.</p>
+
+  <h2>6. Backups</h2>
+  <p>So that you can keep playing after changing devices, the iPhone version saves your game progress in your own area of Apple's iCloud (when you're signed in to iCloud on your iPhone). On the Android version, your progress is backed up to your Google Account by Android's backup feature (when backup is turned on on your device). The saved data is managed by Apple or Google, and the developer never sees or receives it. Saving to iCloud stops if you sign out of iCloud in your iPhone's Settings, and Android backups stop if you turn off backup in your device's Settings.</p>
+
+  <h2>7. Sharing with third parties</h2>
+  <p>Because the developer does not collect your personal information, the developer does not provide any personal information to third parties.</p>
+
+  <h2>8. Children</h2>
+  <p>The app is not aimed mainly at any particular age group. The developer does not knowingly collect information from children under 13. Parents may also use features such as Screen Time on iPhone or Family Link on Android as needed.</p>
+
+  <h2>9. Changes to this policy</h2>
+  <p>The developer may change this policy as needed. Any changes will be announced on this page.</p>
+
+  <h2>10. Contact</h2>
+  <p>For questions about this policy, please contact:</p>
+  <p>Email: <a href="mailto:nkmrkoubou@gmail.com">nkmrkoubou@gmail.com</a></p>
+  </div>
 
   <footer>© 2026 nknkfactory</footer>
 </div>

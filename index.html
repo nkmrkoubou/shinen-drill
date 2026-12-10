@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>深淵ドリル サポート</title>
-<meta name="description" content="iPhoneゲーム「深淵ドリル」のサポートページです。">
+<meta name="description" content="スマートフォン向けゲーム「深淵ドリル」（Abyss Drill）のサポートページです。 Support page for the mobile game Abyss Drill.">
+<script>
+// Language: ?lang=ja|en, then the choice saved by the globe button (shared by every page on this site), then the browser's language.
+(function(){
+  var T = {ja: '深淵ドリル サポート', en: 'Abyss Drill Support'}, KEY = 'nkmrkoubou-lang', l = null;
+  try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem(KEY); } catch (e) {}
+  if (l !== 'ja' && l !== 'en') l = /^ja\b/i.test(navigator.language || '') ? 'ja' : 'en';
+  document.documentElement.lang = l; document.title = T[l];
+  window.setLang = function(v){ try { localStorage.setItem(KEY, v); } catch (e) {} document.documentElement.lang = v; document.title = T[v]; };
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
@@ -13,13 +23,22 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="topbar">
+    <button class="lang-btn" type="button" aria-label="言語 / Language" onclick="setLang(document.documentElement.lang === 'ja' ? 'en' : 'ja')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg>
+      <span lang="ja">English</span><span lang="en">日本語</span>
+    </button>
+  </div>
   <header>
     <img src="icon.png" alt="">
     <div>
-      <div class="name">深淵ドリル</div>
-      <div class="sub">地面をタップして掘り進む放置ゲーム（iPhone）</div>
+      <div class="name"><span lang="ja">深淵ドリル</span><span lang="en">Abyss Drill</span></div>
+      <div class="sub"><span lang="ja">地面をタップして掘り進む放置ゲーム（iPhone・Android）</span><span lang="en">An idle game where you tap the ground to dig (iPhone and Android)</span></div>
     </div>
   </header>
+
+  <!-- ==================== 日本語 ==================== -->
+  <div lang="ja">
   <nav>
     <a href="index.html">サポート</a>
     <a href="privacy.html">プライバシーポリシー</a>
@@ -28,18 +47,21 @@
 
   <h1>サポート</h1>
   <p><a class="store" href="https://apps.apple.com/jp/app/id6818886680" target="_blank" rel="noopener">App Store でダウンロード（無料）</a></p>
-  <p>地面をタップして掘り進み、人類の最深記録、マントル、地球の中心を越えて、月や太陽の距離まで掘り抜く放置ゲームです。地層は本物の地球の構造と深さに合わせてあり、45個のお宝、53種類の化石・鉱物、70個の実績が待っています。地球を深く掘り抜くと、月や火星、木星の月エウロパも掘れるようになります。</p>
+  <p>地面をタップして掘り進み、人類の最深記録、マントル、地球の中心を越えて、月へ、火星へ、冥王星まで掘り抜く放置ゲームです。地層は本物の地球の構造と深さに合わせてあり、衛星もあわせて22の星、134個のお宝、141種類の化石・鉱物、106個の実績が待っています。</p>
 
   <ol class="howto">
     <li>地面を<b>タップ</b>して掘ります。掘った深さに応じてお金が入り、たまに<b>会心の一撃</b>が出ます</li>
     <li>お金で<b>機材</b>をそろえると、放っておいても掘り続けます。<b>強化</b>で掘る力がさらに上がります</li>
     <li>決まった深さに眠る<b>お宝</b>を集めると、鉱石の価値や掘削力が上がります</li>
     <li>伸びが止まったら<b>帰還</b>。地脈のコアを持ち帰って、次はもっと深くへ</li>
-    <li>コアは<b>研究所</b>でも使えます。月までの距離を掘り抜くと<b>月</b>へ、その先では<b>火星</b>や<b>エウロパ</b>へ行けます</li>
+    <li>コアは<b>研究所</b>でも使えます。月までの距離を掘り抜くと<b>月</b>へ、その先では<b>火星</b>や<b>エウロパ</b>、さらに太陽系のはしっこまで行けます</li>
   </ol>
 
   <h2>よくある質問</h2>
   <dl>
+    <dt>英語で遊べますか？</dt>
+    <dd>はい。バージョン1.4から英語に対応しました。端末の言語が日本語なら日本語、それ以外なら英語で始まります。画面右上の「設定」にある「言語 / Language」で、いつでも切り替えられます。</dd>
+
     <dt>アプリを閉じているあいだも掘り進みますか？</dt>
     <dd>はい。留守のあいだも機材が掘り続けます（掘削力は50%、最大8時間ぶん）。次にアプリを開いたときに「おかえりなさい」の画面で受け取れます。広告を見ると2倍にして受け取れます。</dd>
 
@@ -49,8 +71,8 @@
     <dt>広告は必ず見る必要がありますか？</dt>
     <dd>いいえ。広告は、留守中の稼ぎを2倍にしたいときや、ブースト・オートを使いたいときに、ご自身で選んだ場合にだけ流れます。見なくても最後まで遊べます。</dd>
 
-    <dt>月や火星、エウロパへはどうやって行きますか？</dt>
-    <dd>地球を、月までの距離（約38万km）まで掘ると「月の石」が見つかり、帰還するときに次に掘る星として「月」を選べるようになります。火星は、火星までの距離（約5,600万km）で見つかる「火星の砂」で、エウロパは、木星までの距離（約5億9千万km）で見つかる「木星の嵐」でひらきます。どれくらい近づいたかは、「帰還」タブの「星への道」で見られます。ほかの星は岩が硬いぶん、鉱石の価値や帰還でもらえるコアが多くなります。いつでも帰還して、地球に戻ることもできます。</dd>
+    <dt>月や火星、ほかの星へはどうやって行きますか？</dt>
+    <dd>地球を、月までの距離（約38万km）まで掘ると「月の石」が見つかり、帰還するときに次に掘る星として「月」を選べるようになります。火星は、火星までの距離（約5,600万km）で見つかる「火星の砂」で、エウロパは、木星までの距離（約5億9千万km）で見つかる「木星の嵐」でひらきます。その先の星も、決まった距離で見つかるお宝でひらきます。どれくらい近づいたかは、「帰還」タブの「星への道」で見られます。ほかの星は岩が硬いぶん、鉱石の価値や帰還でもらえるコアが多くなります。いつでも帰還して、地球に戻ることもできます。</dd>
 
     <dt>研究所とは何ですか？</dt>
     <dd>「帰還」タブの「研究所」で、地脈のコアを使って研究を進められます。会心の一撃の確率、留守中の掘削力や時間、帰還でもらえるコアなどが上がります。研究にコアを使っても、コアによる掘削力のボーナスは減りません。</dd>
@@ -62,28 +84,101 @@
     <dd>「帰還」タブの「ドリル」から選べます。深さやお宝の数などの条件を満たすと、新しい色が使えるようになります。</dd>
 
     <dt>ランキングはどこで見られますか？</dt>
-    <dd>「帰還」タブの「記録」にある「ランキングを見る」から、Game Center のランキングを開けます。星ごとに、いちばん深く掘った記録で競います。iPhoneの「設定」＞「Game Center」でサインインしていないと開けません。記録が送られるのは、一度ランキングを開いたあとからです。</dd>
+    <dd>「帰還」タブの「記録」にある「ランキングを見る」から、ランキングを開けます（iPhoneでは Game Center、Androidでは Google Play Games）。星ごとに、いちばん深く掘った記録で競います。iPhoneでは「設定」＞「Game Center」でサインインしていないと開けません。Androidでは、はじめて開くときに Google Play Games へのログインを求められます。記録が送られるのは、一度ランキングを開いたあとからです。</dd>
 
     <dt>音や振動を止めたい</dt>
-    <dd>画面右上の「設定」から、BGM・効果音・振動をそれぞれオン・オフできます。iPhoneの消音スイッチ（着信/消音スイッチ）がオンになっていると、音が出ません。</dd>
+    <dd>画面右上の「設定」から、BGM・効果音・振動をそれぞれオン・オフできます。iPhoneの消音スイッチ（着信/消音スイッチ）がオンになっていると、音が出ません。Androidでは、端末のメディアの音量を上げてください。</dd>
 
     <dt>機種変更すると記録はどうなりますか？</dt>
-    <dd>バージョン1.2から、記録はiPhoneの中と、あなたのiCloudにも自動で保存されます（iPhoneの「設定」でiCloudにサインインしているとき）。新しいiPhoneやアプリの入れ直しのあとに起動すると「iCloudに記録があります」と表示されるので、「iCloudの記録で遊ぶ」を選ぶと続きから遊べます。同じApple アカウントでサインインしてください。</dd>
+    <dd>バージョン1.2から、記録はiPhoneの中と、あなたのiCloudにも自動で保存されます（iPhoneの「設定」でiCloudにサインインしているとき）。新しいiPhoneやアプリの入れ直しのあとに起動すると「iCloudに記録があります」と表示されるので、「iCloudの記録で遊ぶ」を選ぶと続きから遊べます。同じApple アカウントでサインインしてください。<br>Androidでは、記録は端末の中と、Androidのバックアップ機能であなたのGoogleアカウントにも保存されます（端末の「設定」でバックアップがオンのとき）。新しい端末を同じGoogleアカウントで設定してからアプリを入れると、記録が戻ります。バックアップは1日に1回ほど行われるので、直前の記録は戻らないことがあります。</dd>
 
     <dt>相棒のモグとは何ですか？</dt>
-    <dd>画面の左下にいるモグラです。タップやオート、アプリを開いて掘っている時間で育ち、レベルが上がるほど掘削力と化石・鉱物の見つけやすさが上がります。帰還しても、星を移っても育ったままです。モグをタップすると、レベルや見た目を確かめられます。</dd>
+    <dd>画面の左下にいるモグラです。タップやオート、アプリを開いて掘っている時間で育ち、レベルが上がるほど掘削力と化石・鉱物の見つけやすさが上がります。1日に2回、化石や鉱物を拾ってきてくれます。帰還しても、星を移っても育ったままです。モグをタップすると、レベルや見た目を確かめられます。</dd>
 
     <dt>iPhone Duo で遊べますか？</dt>
     <dd>はい。外側の画面でも内側の画面でも遊べます。内側の画面を横向きにすると、地層と機材を左右に並べて表示します。</dd>
 
-    <dt>トラッキングの許可を変えたい</dt>
-    <dd>iPhoneの「設定」＞「プライバシーとセキュリティ」＞「トラッキング」から変更できます。ヨーロッパ（EEA・英国・スイス）でお使いの場合は、ゲームの「設定」にある「広告のプライバシー設定」から、広告の同意をいつでも変更できます。</dd>
+    <dt>トラッキングの許可や広告IDを変えたい</dt>
+    <dd>iPhoneの「設定」＞「プライバシーとセキュリティ」＞「トラッキング」から変更できます。Androidでは、端末の「設定」＞「プライバシー」（または「Google」）＞「広告」から、広告IDを削除・リセットできます。ヨーロッパ（EEA・英国・スイス）でお使いの場合は、ゲームの「設定」にある「広告のプライバシー設定」から、広告の同意をいつでも変更できます。</dd>
   </dl>
 
   <h2>お問い合わせ</h2>
   <div class="card">
-    <p>不具合のご報告やご意見は、下記のメールアドレスまでお送りください。iPhoneの機種名とiOSのバージョンを書いていただけると助かります。</p>
+    <p>不具合のご報告やご意見は、下記のメールアドレスまでお送りください。お使いの機種名と、iOSまたはAndroidのバージョンを書いていただけると助かります。</p>
     <p>メール：<a href="mailto:nkmrkoubou@gmail.com">nkmrkoubou@gmail.com</a></p>
+  </div>
+  </div>
+
+  <!-- ==================== English ==================== -->
+  <div lang="en">
+  <nav>
+    <a href="index.html">Support</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="https://apps.apple.com/app/id6818886680" target="_blank" rel="noopener">App Store</a>
+  </nav>
+
+  <h1>Support</h1>
+  <p><a class="store" href="https://apps.apple.com/app/id6818886680" target="_blank" rel="noopener">Download on the App Store (free)</a></p>
+  <p>An idle game where you tap the ground and dig: past the deepest hole humans ever dug, through the mantle and the center of the Earth, then on to the Moon, Mars and all the way to Pluto. The layers follow the real structure and depths of our planet, and 22 worlds (moons included), 134 treasures, 141 kinds of fossils and minerals, and 106 awards are waiting for you.</p>
+
+  <ol class="howto">
+    <li><b>Tap</b> the ground to dig. You earn money for every meter, and now and then you land a <b>Critical Hit</b></li>
+    <li>Spend money on <b>Gear</b> that keeps digging even when you leave it alone. <b>Upgrades</b> make it dig even harder</li>
+    <li>Collect the <b>Treasures</b> sleeping at set depths to raise your ore value and dig power</li>
+    <li>When progress slows, <b>Return</b> to the surface. Bring back Ley Cores and dig even deeper next time</li>
+    <li>Spend cores in the <b>Lab</b> too. Dig as far as the distance to the Moon to go to the <b>Moon</b>, then on to <b>Mars</b>, <b>Europa</b> and the edge of the solar system</li>
+  </ol>
+
+  <h2>FAQ</h2>
+  <dl>
+    <dt>Is the game available in English?</dt>
+    <dd>Yes. English is supported from version 1.4. The game starts in Japanese if your device is set to Japanese, and in English otherwise. You can switch anytime: tap "Settings" at the top right, then "Language".</dd>
+
+    <dt>Does it keep digging while the app is closed?</dt>
+    <dd>Yes. Your gear keeps digging while you're away (at 50% dig power, for up to 8 hours). You collect it on the "Welcome back" screen the next time you open the app. Watch an ad to collect double.</dd>
+
+    <dt>What are "Boost" and "Auto"?</dt>
+    <dd>Helpers you can use by watching an ad, from the buttons at the top right of the dig view. "Boost" doubles your dig power (30 minutes each, stacking up to 10 hours, up to 20 times a day). "Auto" keeps tapping the ground for you (3 minutes each, stacking up to 30 minutes, up to 30 times a day).</dd>
+
+    <dt>Do I have to watch ads?</dt>
+    <dd>No. Ads only play when you choose to watch one, to double your away earnings or to use Boost or Auto. You can play all the way through without them.</dd>
+
+    <dt>How do I get to the Moon, Mars and the other worlds?</dt>
+    <dd>Dig the Earth as far as the distance to the Moon (about 380,000 km) to find the "Moon Rock". Then, when you return to the surface, you can choose the Moon as the next world to dig. Mars opens with the "Mars Sand" found at the distance to Mars (about 56 million km), and Europa with the "Jupiter Storm" found at the distance to Jupiter (about 590 million km). The worlds beyond open the same way, with treasures found at set distances. See how close you are under "Road to the Stars" in the Return tab. Other worlds have harder rock, so ore is worth more and returning gives you more cores. You can always return and go back to the Earth.</dd>
+
+    <dt>What is the Lab?</dt>
+    <dd>In the "Lab" under the Return tab, you spend Ley Cores on research. It raises your chance of Critical Hits, your dig power and time while away, the cores you get for returning, and more. Spending cores on research doesn't reduce the dig power bonus your cores give you.</dd>
+
+    <dt>How do I find fossils and minerals?</dt>
+    <dd>You find them now and then while you tap the ground or your gear digs. What you find depends on the depth, and each new kind raises the value of your ore. See what you've found under "Fossils &amp; Minerals" in the Treasure tab.</dd>
+
+    <dt>How do I change the look of my drill?</dt>
+    <dd>Choose it under "Drill" in the Return tab. New colors unlock as you meet conditions such as depth or the number of treasures found.</dd>
+
+    <dt>Where are the leaderboards?</dt>
+    <dd>Open them with the "Leaderboard" button under "Records" in the Return tab (Game Center on iPhone, Google Play Games on Android). You compete for the deepest record on each world. On iPhone, you need to be signed in under Settings &gt; Game Center. On Android, you're asked to sign in to Google Play Games the first time. Your records are sent only after you've opened a leaderboard once.</dd>
+
+    <dt>How do I turn off the sound or vibration?</dt>
+    <dd>Tap "Settings" at the top right to turn the BGM, sound effects and vibration on or off. On iPhone, no sound plays while the Ring/Silent switch is set to silent. On Android, turn up your device's media volume.</dd>
+
+    <dt>What happens to my progress when I change phones?</dt>
+    <dd>From version 1.2, your progress is saved on your iPhone and also in your iCloud (when you're signed in to iCloud in the iPhone's Settings). After switching to a new iPhone or reinstalling the app, you'll see "There is a save in iCloud" when you start the game. Choose "Play the iCloud save" to pick up where you left off. Sign in with the same Apple Account.<br>On Android, your progress is saved on your device and also backed up to your Google Account by Android's backup feature (when backup is on in your device's Settings). Set up your new device with the same Google Account and then install the app, and your progress comes back. Backups run about once a day, so your very latest progress may not come back.</dd>
+
+    <dt>Who is Mog?</dt>
+    <dd>Mog is the mole at the bottom left of the dig view. Mog grows as you tap, use Auto and keep the app open while digging, and each level raises your dig power and your chance of finding fossils and minerals. Twice a day, Mog brings back a fossil or a mineral. Mog stays grown even when you return or move to another world. Tap Mog to see its level and looks.</dd>
+
+    <dt>Can I play on iPhone Duo?</dt>
+    <dd>Yes, on both the outer and the inner display. Turn the inner display sideways to show the layers and your gear side by side.</dd>
+
+    <dt>How do I change tracking permission or my advertising ID?</dt>
+    <dd>On iPhone, go to Settings &gt; Privacy &amp; Security &gt; Tracking. On Android, you can delete or reset your advertising ID under Settings &gt; Privacy (or Google) &gt; Ads. If you're in Europe (the EEA, the UK or Switzerland), you can change your ad consent anytime under "Ad privacy settings" in the game's Settings.</dd>
+  </dl>
+
+  <h2>Contact</h2>
+  <div class="card">
+    <p>To report a bug or share your thoughts, please email the address below. It helps if you include your device model and your iOS or Android version. We can reply in English or Japanese.</p>
+    <p>Email: <a href="mailto:nkmrkoubou@gmail.com">nkmrkoubou@gmail.com</a></p>
+  </div>
   </div>
 
   <footer>© 2026 nknkfactory</footer>

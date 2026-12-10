@@ -30,3 +30,10 @@ a:focus-visible{outline:3px solid var(--lamp);outline-offset:2px;border-radius:4
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 dt{font-weight:700;margin-top:16px}
 dd{margin:4px 0 0}
+/* Language: every block carries lang="ja" or lang="en", and only the page's current language (set on <html>) shows. */
+html[lang="ja"] body [lang="en"],html[lang="en"] body [lang="ja"]{display:none!important}
+.topbar{display:flex;justify-content:flex-end;margin:-12px 0 8px}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;line-height:1.2;cursor:pointer}
+.lang-btn:hover{border-color:var(--lamp)}
+.lang-btn:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.lang-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
